@@ -72,6 +72,15 @@ function beep(ctx, { freq, type = 'sine', start = 0, duration = 0.2, peak = 0.2 
   osc.stop(t0 + attack + release + 0.02);
 }
 
+// Call from a user-gesture handler (e.g. Mulai click) to lazily construct
+// and resume the AudioContext so subsequent plays are allowed under modern
+// browser autoplay policies. Safe to call repeatedly; returns true if the
+// context is ready (or muted), false otherwise.
+export function unlockAudio() {
+  if (muted) return true;
+  return Boolean(ensureCtx());
+}
+
 export function playCorrect() {
   const ctx = ensureCtx();
   if (!ctx) return;

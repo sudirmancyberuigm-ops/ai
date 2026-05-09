@@ -379,6 +379,11 @@ body {
   background: rgba(79, 140, 255, 0.08);
 }
 
+.option:focus-visible {
+  outline: 3px solid #4f8cff;
+  outline-offset: 2px;
+}
+
 .option:disabled {
   cursor: default;
   opacity: 0.9;

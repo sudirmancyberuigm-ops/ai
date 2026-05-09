@@ -13,6 +13,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve } from 'node:path';
+import { spawnSync } from 'node:child_process';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -185,6 +186,36 @@ if (mod) {
   } else {
     ok(`total questions: ${totalQuestions}`);
   }
+}
+
+// --- 3. node --check on game.js + main.js, and import wiring --------------
+
+const jsFilesToCheck = [
+  'js/game.js',
+  'js/main.js',
+];
+for (const rel of jsFilesToCheck) {
+  const abs = resolve(repoRoot, rel);
+  const res = spawnSync('node', ['--check', abs], { encoding: 'utf8' });
+  if (res.status === 0) {
+    ok(`node --check ${rel}`);
+  } else {
+    const detail = (res.stderr || res.stdout || '').trim().split('\n')[0] || 'syntax error';
+    fail(`node --check ${rel}: ${detail}`);
+  }
+}
+
+try {
+  const mainSrc = readFileSync(resolve(repoRoot, 'js/main.js'), 'utf8');
+  const importsGame = /from\s+['"]\.\/game(?:\.js)?['"]/.test(mainSrc)
+    || /import\s*\(\s*['"]\.\/game(?:\.js)?['"]\s*\)/.test(mainSrc);
+  if (importsGame) {
+    ok("js/main.js imports './game.js'");
+  } else {
+    fail("js/main.js must import from './game.js' (or './game')");
+  }
+} catch (err) {
+  fail(`cannot read js/main.js: ${err.message}`);
 }
 
 // --- summary ---------------------------------------------------------------
