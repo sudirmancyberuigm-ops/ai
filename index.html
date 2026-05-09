@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Kuis Edukasi Anak - kuis pembelajaran untuk siswa SD dalam Bahasa Indonesia." />
+    <meta name="theme-color" content="#4f8cff" />
+    <title>Kuis Edukasi Anak</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <main class="app" id="app">
+      <!-- Start screen -->
+      <section id="screen-start" class="screen screen-start" aria-labelledby="app-title">
+        <header class="app-header">
+          <h1 id="app-title" class="app-title">Kuis Edukasi Anak</h1>
+          <p class="app-subtitle">Ayo belajar sambil bermain! Pilih kategori dan tingkat kesulitan untuk memulai.</p>
+        </header>
+
+        <div class="card start-card">
+          <label class="field">
+            <span class="field-label">Kategori</span>
+            <select id="category-select" class="select">
+              <option value="matematika">Matematika</option>
+              <option value="bahasa">Bahasa Indonesia</option>
+              <option value="ipa">IPA</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Tingkat Kesulitan</span>
+            <select id="level-select" class="select">
+              <option value="mudah">Mudah</option>
+              <option value="sedang">Sedang</option>
+              <option value="sulit">Sulit</option>
+            </select>
+          </label>
+
+          <p class="question-count">
+            <span id="question-count-text">10 soal</span> setiap ronde &middot; <span id="time-per-question">15 detik</span> per soal
+          </p>
+
+          <button id="btn-start" type="button" class="btn btn-primary btn-lg">Mulai</button>
+        </div>
+
+        <aside id="best-score-panel" class="card best-score-panel" aria-live="polite">
+          <h2 class="panel-title">Skor Terbaik</h2>
+          <ul id="best-score-list" class="best-score-list">
+            <li class="best-score-empty">Belum ada skor tersimpan. Main dulu yuk!</li>
+          </ul>
+        </aside>
+
+        <footer class="app-footer">
+          <button id="btn-mute" type="button" class="btn btn-ghost" aria-pressed="false">
+            <span class="mute-on">&#128266; Suara: Aktif</span>
+            <span class="mute-off">&#128263; Suara: Mati</span>
+          </button>
+        </footer>
+      </section>
+
+      <!-- Quiz screen -->
+      <section id="screen-quiz" class="screen screen-quiz" hidden aria-labelledby="quiz-heading">
+        <h2 id="quiz-heading" class="visually-hidden">Sedang Bermain</h2>
+        <header class="quiz-header">
+          <div class="quiz-meta">
+            <span id="quiz-category" class="pill pill-primary">Matematika</span>
+            <span id="quiz-level" class="pill pill-accent">Mudah</span>
+          </div>
+          <div class="quiz-stats">
+            <span id="progress" class="stat">Soal 1 / 10</span>
+            <span id="score" class="stat">Skor: 0</span>
+            <span id="timer" class="stat stat-timer">15</span>
+          </div>
+        </header>
+
+        <div class="card question-card">
+          <p id="question-text" class="question-text">Soal akan muncul di sini.</p>
+          <div id="options" class="options" role="list"></div>
+          <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Result screen -->
+      <section id="screen-result" class="screen screen-result" hidden aria-labelledby="result-heading">
+        <div class="card result-card">
+          <h2 id="result-heading" class="result-title">Selesai!</h2>
+          <p id="result-message" class="result-message">Hebat!</p>
+          <p class="final-score-line">
+            Skor akhirmu: <strong id="final-score">0</strong>
+          </p>
+          <p id="result-best" class="result-best">Skor terbaik: 0</p>
+          <div class="result-actions">
+            <button id="btn-restart" type="button" class="btn btn-primary">Main Lagi</button>
+            <button id="btn-home" type="button" class="btn btn-accent">Ganti Kategori</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
